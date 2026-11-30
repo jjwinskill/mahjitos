@@ -50,11 +50,11 @@ describe('the set and the wall under the table rules', () => {
 })
 
 describe('the presets', () => {
-  it('makes "Our table" every card\'s default, with "By the book" one click away', () => {
+  it('makes "By the book" every card\'s default, with "Our table" one click away (Josh, 2026-11-30)', () => {
     expect(OUR_TABLE).toMatchObject({ jokers: 10, blanks: 4 })
     expect(BY_THE_BOOK).toMatchObject({ jokers: 8, blanks: 0 })
-    expect(suggestedTable(card.file)).toEqual(OUR_TABLE)
-    expect(suggestedTable({ tableRules: { blanks: 2 } })).toEqual({ ...OUR_TABLE, blanks: 2 })
+    expect(suggestedTable(card.file)).toEqual(BY_THE_BOOK)
+    expect(suggestedTable({ tableRules: { blanks: 2 } })).toEqual({ ...BY_THE_BOOK, blanks: 2 })
     expect(presetOf(OUR_TABLE)).toBe('our-table')
     expect(presetOf(BY_THE_BOOK)).toBe('by-the-book')
     expect(presetOf({ ...OUR_TABLE, hotWall: true })).toBeNull()

@@ -55,7 +55,7 @@ Mahjitos plays American Mah Jongg properly, so the habits you build here work at
 - **The Charleston:** the first pass, a second one if nobody stops it, the courtesy pass, and blind passes.
 - **Calls:** pungs, kongs and quints, exposures, joker exchanges, calling a hand dead, and the cost of a false Mah Jongg.
 - **The Mahjitos Card:** fifty original lines in the familiar sections (2026, 2468, Like Numbers, Quints, Consecutive Run, 13579, Winds & Dragons, 369, Singles & Pairs), plus one of its own, Mojito Hour. Each line's value comes from simulated games: the rarer a hand wins, the more it pays.
-- **Your table's rules:** 8 or 10 jokers; 0, 2, 4 or 6 blanks; a hot wall; the second Charleston on or off; and Jumbo Card rules or Guild Card rules for the scoring.
+- **Your table's rules:** the standard game to start (8 jokers, no blanks, Classic tiles at the Home Game), or switch to 10 jokers; 2, 4 or 6 blanks; a hot wall; the second Charleston on or off; and Jumbo Card rules or Guild Card rules for the scoring.
 - **Game Nights:** a single game, a round, two rounds, a sixteen-game tournament, or endless. Keep score in mojitos 🍸, money, or points.
 
 <p align="center">
@@ -63,7 +63,7 @@ Mahjitos plays American Mah Jongg properly, so the habits you build here work at
 </p>
 
 <p align="center">
-  <img src="media/screen-call.png" alt="Calling a discard: Biscuit throws an Eight Bam and the game offers Call for Pung or Pass" width="400">
+  <img src="media/screen-call.png" alt="Calling a discard at the Home Game: Biscuit throws an Eight Crak and the game offers Call for Pung, Call for Kong or Pass" width="400">
   <img src="media/screen-card.png" alt="The Mahjitos Card: every line with its value, colored by suit" width="400">
 </p>
 
@@ -71,7 +71,7 @@ Mahjitos plays American Mah Jongg properly, so the habits you build here work at
 
 <img src="media/face-gary.png" width="80" align="right" alt="Gary">
 
-New to Mah Jongg, or to the American game? Gary will teach you, one short lesson at a time, while the others wait (mostly) patiently.
+New to Mah Jongg, or to the American game? Gary will teach you, one short lesson at a time, while the others wait (mostly) patiently. Your first Game Night asks whether you've played before, and offers the lessons if you haven't.
 
 - **Eight lessons:** the tiles, reading the card, the Charleston, picking and discarding, calling, jokers, winning and paying, and a tour of the card.
 - **A coach at your elbow:** your closest hands as you play, a hint key, and undo.
@@ -185,7 +185,7 @@ The tracks are written as note data and played by a small synthesizer on the Web
 
 ### Testing
 
-- **About 7,900 Vitest tests.**
+- **About 8,100 Vitest tests.**
 - **The engine:** the rules, payments, simulated full games, and the card notation.
 - **The art:** every tile set's readability, pip layouts and corner clearance, and every portrait's moods and outlines.
 - **The rest:** the cast's lines and the screens.

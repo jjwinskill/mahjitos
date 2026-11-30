@@ -41,7 +41,8 @@ export const VENUES: { id: VenueId; name: string; blurb: string; kit: VenueKit }
     id: 'home-game',
     name: 'Home Game',
     blurb: 'A cozy Pacific Northwest living room at dusk: rain on the big windows, lamp light, and a folding card table with a turquoise mat.',
-    kit: { tileSet: 'emerald-city', tray: 'plum', mat: 'Turquoise' },
+    // The first Game Night's room, so its kit is the most familiar one: the Classic tiles on wooden racks.
+    kit: { tileSet: 'classic', tray: 'walnut', mat: 'Turquoise' },
   },
   {
     id: 'havana-patio',

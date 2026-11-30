@@ -1,8 +1,9 @@
 import { useCallback, useLayoutEffect, useState } from 'react'
-import { goTo, openHappyHour, resumeGameNight, setOverlay, skipTutorial, useTable } from '../game/table'
+import { goTo, openHappyHour, openNewGameNight, resumeGameNight, setOverlay, useTable } from '../game/table'
 import { AvatarImg } from './AvatarImg'
 import { RecordOverlay } from './RecordOverlay'
 import { RulesOverlay } from './RulesOverlay'
+import { FirstNightQuestion, MorePanel } from './MorePanel'
 import { AchievementsOverlay } from './Achievements'
 import { wins } from '../game/gameNight'
 import { beginIntro, useIntro } from '../game/intro'
@@ -17,8 +18,7 @@ import { defaultCardId } from '../cards/registry'
  * title into place, so the menu simply pops in when it ends.
  */
 export function MenuScreen() {
-  const { night, account, overlay, progress, stats, settings } = useTable()
-  const firstTime = !progress.skippedTutorial && progress.lessonsDone.length === 0 && stats.games === 0
+  const { night, account, overlay, settings } = useTable()
   const { phase, pressed } = useIntro()
   useLayoutEffect(() => beginIntro(settings.stillBackground), [])
   const menuShown = phase === 'off' || phase === 'handoff'
@@ -26,7 +26,15 @@ export function MenuScreen() {
   const running = phase === 'playing' || phase === 'handoff'
   // The Character Gallery and About open over the menu, like its other panels.
   const [page, setPage] = useState<null | 'characters' | 'about'>(null)
-  const closePage = useCallback(() => setPage(null), [])
+  // About opens from Settings & More, and closing it goes back there.
+  const closePage = useCallback(() => {
+    if (page === 'about') setOverlay('more')
+    setPage(null)
+  }, [page])
+  const openAbout = useCallback(() => {
+    setOverlay(null)
+    setPage('about')
+  }, [])
   return (
     <div className={`ui${running ? ' intro-run' : ''}`} style={phase === 'off' ? undefined : introTimingVars()}>
       <Intro phase={phase} pressed={pressed} />
@@ -40,22 +48,10 @@ export function MenuScreen() {
             </div>
           </button>
         )}
-        <button className={`btn ${night ? 'lime' : 'primary'}`} style={{ fontSize: 22, width: 340 }} onClick={() => goTo('setup')} autoFocus={!night}>
+        <button className={`btn ${night ? 'lime' : 'primary'}`} style={{ fontSize: 22, width: 340 }} onClick={openNewGameNight} autoFocus={!night}>
           New Game Night
         </button>
-        {firstTime && (
-          <div className="panel" style={{ width: 520, textAlign: 'center', padding: '10px 14px' }}>
-            <div style={{ fontSize: 17, marginBottom: 8 }}>First time? Gary will teach you, one short lesson at a time.</div>
-            <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
-              <button className="btn primary small" onClick={openHappyHour}>
-                Start the lessons
-              </button>
-              <button className="btn small" onClick={skipTutorial}>
-                I know how to play
-              </button>
-            </div>
-          </div>
-        )}
+        {/* Three ways in besides playing. Everything else lives in Settings & More, to keep this calm. */}
         <div style={{ display: 'flex', gap: 12, whiteSpace: 'nowrap' }}>
           <button className="btn mint" style={{ width: 230 }} onClick={openHappyHour}>
             Learn to Play
@@ -63,26 +59,11 @@ export function MenuScreen() {
           </button>
           <button className="btn mint" style={{ width: 170 }} onClick={() => setPage('characters')}>
             Characters
+            <div className="menu-sub">Meet the cast</div>
           </button>
-          <button className="btn mint" style={{ width: 130 }} onClick={() => goTo('card')}>
-            Card
-          </button>
-        </div>
-        <div style={{ display: 'flex', gap: 12, whiteSpace: 'nowrap' }}>
-          <button className="btn mint" style={{ width: 160 }} onClick={() => setOverlay('record')}>
-            Your record
-          </button>
-          <button className="btn mint" style={{ width: 164 }} onClick={() => setOverlay('achievements')}>
-            Achievements
-          </button>
-          <button className="btn" style={{ width: 130 }} onClick={() => goTo('settings')}>
-            Settings
-          </button>
-          <button className="btn" style={{ width: 96 }} onClick={() => setOverlay('rules')}>
-            Rules
-          </button>
-          <button className="btn" style={{ width: 100 }} onClick={() => setPage('about')}>
-            About
+          <button className="btn" style={{ width: 230 }} onClick={() => setOverlay('more')}>
+            Settings &amp; More
+            <div className="menu-sub">Record, card, rules, about</div>
           </button>
         </div>
       </div>
@@ -101,6 +82,8 @@ export function MenuScreen() {
       {overlay === 'record' && <RecordOverlay />}
       {overlay === 'rules' && <RulesOverlay />}
       {overlay === 'achievements' && <AchievementsOverlay />}
+      {overlay === 'more' && <MorePanel onAbout={openAbout} />}
+      {overlay === 'firstNight' && <FirstNightQuestion />}
       {page === 'characters' && <CharacterGallery onClose={closePage} />}
       {page === 'about' && <AboutScreen onClose={closePage} />}
     </div>

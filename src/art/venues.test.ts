@@ -40,8 +40,8 @@ describe('venues', () => {
     expect(VENUES.map((v) => v.id)).toEqual(IDS)
     expect(VENUE_IDS).toEqual(IDS)
     expect(VENUES.map((v) => v.name)).toEqual(['Home Game', 'Havana Patio', 'Night Lounge', 'Rainier Lodge', 'Space Needle'])
-    expect(VENUES.map((v) => v.kit.tileSet)).toEqual(['emerald-city', 'mahjitos', 'neon', 'evergreen', 'orbit'])
-    expect(VENUES.map((v) => v.kit.tray)).toEqual(['plum', 'bamboo', 'lacquer', 'cedar', 'pearl'])
+    expect(VENUES.map((v) => v.kit.tileSet)).toEqual(['classic', 'mahjitos', 'neon', 'evergreen', 'orbit'])
+    expect(VENUES.map((v) => v.kit.tray)).toEqual(['walnut', 'bamboo', 'lacquer', 'cedar', 'pearl'])
     for (const v of VENUES) {
       expect(v.blurb).not.toBe('')
       expect(tileSetById(v.kit.tileSet)?.id, v.id).toBe(v.kit.tileSet)

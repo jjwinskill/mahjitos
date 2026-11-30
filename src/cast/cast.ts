@@ -104,6 +104,8 @@ export interface Character {
    * Chunk 6 adds the games-finished counter and chunk 9 wires the unlock.
    */
   unlockAfterGames?: number
+  /** Unlocks once you've won this many Mah Jonggs in Game Nights. Set alongside `unlock`, whose hint says so. */
+  unlockAfterMahjonggs?: number
 }
 
 export const CAST: Character[] = [
@@ -166,6 +168,7 @@ export const CAST: Character[] = [
     quirks: { callsEverything: true },
     pace: 0.6,
     voice: { pitch: 1.2, rate: 1.5 },
+    unlock: { hint: "Finish a game on Fast speed. She can't stand waiting." },
   },
   {
     id: 'jimothy',
@@ -186,6 +189,8 @@ export const CAST: Character[] = [
     quirks: {},
     pace: 0.7,
     voice: { pitch: 0.9, rate: 1.2 },
+    unlock: { hint: "Win 3 Mah Jonggs. She doesn't play beginners." },
+    unlockAfterMahjonggs: 3,
   },
   {
     id: 'cloudy',
@@ -206,6 +211,7 @@ export const CAST: Character[] = [
     quirks: { wall: true },
     pace: 1.6,
     voice: { pitch: 0.6, rate: 0.6 },
+    unlock: { hint: "Play a game out to the wall. Nobody wins, and he's thrilled." },
   },
   {
     id: 'pearl',
@@ -238,7 +244,6 @@ export const CAST: Character[] = [
     quirks: { barks: true },
     pace: 0.9,
     voice: { pitch: 1.35, rate: 1.3 },
-    unlock: { hint: 'Win a Game Night at the Home Game. It is his house, after all.' },
   },
   {
     id: 'leo',
@@ -249,7 +254,6 @@ export const CAST: Character[] = [
     quirks: { distractible: true },
     pace: 0.7,
     voice: { pitch: 1.9, rate: 1.7 },
-    unlock: { hint: 'Finish a Game Night with Biscuit at the table. He brings his buddy.' },
   },
   {
     id: 'vizige',
@@ -270,8 +274,6 @@ export const CAST: Character[] = [
     quirks: { neverCalls: true },
     pace: 1.5,
     voice: { pitch: 0.62, rate: 0.7 },
-    unlock: { hint: 'Finish your first game.' },
-    unlockAfterGames: 1,
   },
   {
     id: 'bigfoot',
@@ -282,8 +284,6 @@ export const CAST: Character[] = [
     quirks: { prefersConcealed: true },
     pace: 1.2,
     voice: { pitch: 0.7, rate: 0.85 },
-    unlock: { hint: 'Finish 2 games.' },
-    unlockAfterGames: 2,
   },
   {
     id: 'frazzle',

@@ -1,6 +1,6 @@
 import family from 'virtual:family'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { CLASSIC, EMERALD_CITY, EVERGREEN, MAHJITOS, NEON, ORBIT, TILE_SETS, tileSetById } from '../art/tileSets'
+import { CLASSIC, EVERGREEN, MAHJITOS, NEON, ORBIT, TILE_SETS, tileSetById } from '../art/tileSets'
 import { TRAYS } from '../art/trays'
 import { VENUE_IDS, VENUES, type VenueId } from '../art/venues'
 import { everywhere, everywhereChoice, isVenueId, kitTileSet, kitTray, LESSON_TILE_SET, validSwaps, venueKit, withSwap, type KitSwaps } from './kits'
@@ -13,7 +13,7 @@ const beatGary: Progress = { ...fresh, beaten: ['gary'] }
 
 /** The kits in docs/plan-qol.md, Q11. */
 const KITS: Record<VenueId, { set: string; tray: string; mat: string }> = {
-  'home-game': { set: 'emerald-city', tray: 'plum', mat: 'Turquoise' },
+  'home-game': { set: 'classic', tray: 'walnut', mat: 'Turquoise' },
   'havana-patio': { set: 'mahjitos', tray: 'bamboo', mat: 'Palm green, bound in lime' },
   'night-lounge': { set: 'neon', tray: 'lacquer', mat: 'Dark velvet' },
   'rainier-lodge': { set: 'evergreen', tray: 'cedar', mat: 'Forest green' },
@@ -36,7 +36,7 @@ describe('venue kits', () => {
   })
 
   it('starts a fresh player on each venue\'s own set and rack', () => {
-    const want = { 'home-game': EMERALD_CITY, 'havana-patio': MAHJITOS, 'night-lounge': NEON, 'rainier-lodge': EVERGREEN, 'space-needle': ORBIT }
+    const want = { 'home-game': CLASSIC, 'havana-patio': MAHJITOS, 'night-lounge': NEON, 'rainier-lodge': EVERGREEN, 'space-needle': ORBIT }
     for (const id of VENUE_IDS) {
       expect(kitTileSet({}, id, fresh), id).toBe(want[id])
       expect(kitTray({}, id).id, id).toBe(KITS[id].tray)
@@ -70,7 +70,7 @@ describe('swapping part of a kit', () => {
     const both = withSwap(swaps, 'night-lounge', 'tray', 'coral')
     expect(both).toEqual({ 'night-lounge': { tileSet: 'classic', tray: 'coral' } })
     expect(kitTray(both, 'night-lounge').id).toBe('coral')
-    expect(kitTray(both, 'home-game').id).toBe('plum')
+    expect(kitTray(both, 'home-game').id).toBe('walnut')
   })
 
   it("clears a swap when the kit's own part is picked again, keeping no empty entries", () => {
@@ -84,10 +84,10 @@ describe('swapping part of a kit', () => {
 
   it("draws the kit's set while a swapped-in set is locked, or missing from this build", () => {
     const swaps = withSwap(withSwap({}, 'home-game', 'tileSet', 'gary'), 'havana-patio', 'tileSet', 'no-such-set')
-    expect(kitTileSet(swaps, 'home-game', fresh)).toBe(EMERALD_CITY)
+    expect(kitTileSet(swaps, 'home-game', fresh)).toBe(CLASSIC)
     expect(kitTileSet(swaps, 'home-game', beatGary)).toBe(tileSetById('gary'))
     expect(kitTileSet(swaps, 'havana-patio', beatGary)).toBe(MAHJITOS)
-    expect(kitTray({ 'home-game': { tray: 'no-such-rack' } }, 'home-game').id).toBe('plum')
+    expect(kitTray({ 'home-game': { tray: 'no-such-rack' } }, 'home-game').id).toBe('walnut')
   })
 
   it('sets one part at every venue from Settings, and puts them all back', () => {
@@ -96,15 +96,15 @@ describe('swapping part of a kit', () => {
     for (const id of VENUE_IDS) expect(kitTileSet(neon, id, fresh), id).toBe(NEON)
     expect(everywhereChoice(neon, 'tileSet')).toBe('neon')
     expect(everywhereChoice(neon, 'tray')).toBe('kit')
-    const mixed = withSwap(neon, 'home-game', 'tileSet', 'classic')
+    const mixed = withSwap(neon, 'home-game', 'tileSet', 'mahjitos')
     expect(everywhereChoice(mixed, 'tileSet')).toBeNull()
     const back = everywhere(mixed, 'tileSet', undefined)
     expect(back).toEqual({})
     expect(everywhereChoice(back, 'tileSet')).toBe('kit')
     // Racks are kept apart from sets.
-    const racks = everywhere(withSwap({}, 'home-game', 'tileSet', 'classic'), 'tray', 'walnut')
-    expect(racks['home-game']).toEqual({ tileSet: 'classic', tray: 'walnut' })
-    expect(everywhereChoice(racks, 'tray')).toBe('walnut')
+    const racks = everywhere(withSwap({}, 'home-game', 'tileSet', 'mahjitos'), 'tray', 'navy')
+    expect(racks['home-game']).toEqual({ tileSet: 'mahjitos', tray: 'navy' })
+    expect(everywhereChoice(racks, 'tray')).toBe('navy')
   })
 
   it("shows no pick in Settings for a swap naming a set this build doesn't have", () => {
@@ -177,8 +177,8 @@ describe('kit swaps in saved settings', () => {
     expect(kit).not.toHaveProperty('tray')
     expect(kit.version).toBe(6)
     // A picked set and tray: the same tables as before, at every venue.
-    const mine = migrateSettings(v5('gold', 'walnut'))
-    for (const id of VENUE_IDS) expect(mine.kits[id], id).toEqual({ tileSet: 'gold', tray: 'walnut' })
+    const mine = migrateSettings(v5('gold', 'navy'))
+    for (const id of VENUE_IDS) expect(mine.kits[id], id).toEqual({ tileSet: 'gold', tray: 'navy' })
     // Where the pick is the kit's own, nothing is stored.
     const neon = migrateSettings(v5('neon', 'lacquer'))
     expect(neon.kits['night-lounge']).toBeUndefined()
@@ -203,10 +203,10 @@ describe('kit swaps in saved settings', () => {
 
   it('loads a saved version 5 save from storage, migrated, and leaves a version 6 save alone', () => {
     const store = fakeStorage()
-    store.set('mahjitos.settings', JSON.stringify(v5('classic', 'pearl')))
+    store.set('mahjitos.settings', JSON.stringify(v5('neon', 'pearl')))
     const s = loadSettings()
-    expect(s.kits['home-game']).toEqual({ tileSet: 'classic', tray: 'pearl' })
-    expect(s.kits['space-needle']).toEqual({ tileSet: 'classic' })
+    expect(s.kits['home-game']).toEqual({ tileSet: 'neon', tray: 'pearl' })
+    expect(s.kits['space-needle']).toEqual({ tileSet: 'neon' })
     expect(migrateSettings(s)).toEqual(s)
   })
 })

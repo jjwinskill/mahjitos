@@ -31,7 +31,10 @@ body,
   overflow: hidden;
   background: #10181d;
   color: var(--cream);
-  -webkit-font-smoothing: none;
+  /* Smooth text everywhere (Josh, 2026-11-30): jagged type read as careless. The pixel look lives in
+     the art, which keeps its hard edges (canvas image-rendering below), and in the pixel title font. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   user-select: none;
 }
 

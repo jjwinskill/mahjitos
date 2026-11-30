@@ -131,21 +131,26 @@ export interface GalleryEntry {
   stars: number
   /** What unlocks them (locked only). */
   hint: string | null
-  /** "2 of 4 games finished", for an unlock that counts games (locked only). */
+  /** "2 of 4 games finished" or "1 of 3 Mah Jonggs won", for an unlock that counts (locked only). */
   progress: string | null
 }
 
 export const SECRET_NAME = '???'
 
-export function galleryEntry(c: Character, unlocked: boolean, gamesFinished: number): GalleryEntry {
+export function galleryEntry(c: Character, unlocked: boolean, gamesFinished: number, mahjonggs = 0): GalleryEntry {
   if (unlocked) return { id: c.id, state: 'open', name: c.name, stars: c.stars, hint: null, progress: null }
   const need = c.unlockAfterGames
+  const wins = c.unlockAfterMahjonggs
   return {
     id: c.id,
     state: 'locked',
     name: SECRET_NAME,
     stars: c.stars,
     hint: c.unlock?.hint ?? 'Keep playing.',
-    progress: need ? `${Math.min(Math.max(0, gamesFinished), need)} of ${need} game${need === 1 ? '' : 's'} finished` : null,
+    progress: need
+      ? `${Math.min(Math.max(0, gamesFinished), need)} of ${need} game${need === 1 ? '' : 's'} finished`
+      : wins
+        ? `${Math.min(Math.max(0, mahjonggs), wins)} of ${wins} Mah Jongg${wins === 1 ? '' : 's'} won`
+        : null,
   }
 }

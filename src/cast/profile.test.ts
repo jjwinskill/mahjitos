@@ -68,7 +68,8 @@ describe('the Character Gallery', () => {
   it('keeps a locked character a secret: "???", their stars and what unlocks them', () => {
     const frazzle = galleryEntry(character('frazzle'), false, 2)
     expect(frazzle).toEqual({ id: 'frazzle', state: 'locked', name: SECRET_NAME, stars: 3, hint: 'Finish 4 games.', progress: '2 of 4 games finished' })
-    expect(galleryEntry(character('troll'), false, 0).progress).toBe('0 of 1 game finished')
+    expect(galleryEntry(character('lin'), false, 0, 1)).toMatchObject({ hint: "Win 3 Mah Jonggs. She doesn't play beginners.", progress: '1 of 3 Mah Jonggs won' })
+    expect(galleryEntry(character('pip'), false, 0).progress).toBeNull()
     // An unlock that isn't a count of games shows its hint alone.
     expect(galleryEntry(character('pip'), false, 9)).toMatchObject({ name: SECRET_NAME, hint: 'Win your first Mah Jongg.', progress: null })
     for (const c of CAST.filter((c) => c.unlock)) {

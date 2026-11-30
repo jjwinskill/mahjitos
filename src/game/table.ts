@@ -34,7 +34,7 @@ import {
   type Bubble,
   type Dog,
 } from './chatterPicker'
-import { countFinishedGame, isUnlocked, loadProgress, migrateProgress, saveProgress, unlock, unlockByGames, type Progress } from './progress'
+import { countFinishedGame, isUnlocked, loadProgress, migrateProgress, saveProgress, unlock, unlockByGame, unlockByGames, unlockByMahjonggs, type Progress } from './progress'
 import {
   BIRD,
   NEAR_CALL_TALK,
@@ -110,7 +110,7 @@ import {
 
 export const HUMAN: Seat = 0
 /** The default table for a first Game Night. */
-export const DEFAULT_OPPONENTS: [CharacterId, CharacterId, CharacterId] = ['gary', 'rhonda', 'biscuit']
+export const DEFAULT_OPPONENTS: [CharacterId, CharacterId, CharacterId] = ['gary', 'archie', 'biscuit']
 
 export type Screen = 'players' | 'avatar' | 'menu' | 'setup' | 'table' | 'card' | 'settings' | 'happyHour' | 'lesson'
 export interface JokerSwap {
@@ -119,7 +119,9 @@ export interface JokerSwap {
   /** Your natural tile that goes in. */
   tile: number
 }
-export type Overlay = null | 'card' | 'help' | 'pause' | 'record' | 'rules' | 'achievements' | 'sort' | 'blank'
+export type Overlay = null | 'card' | 'help' | 'pause' | 'record' | 'rules' | 'achievements' | 'sort' | 'blank' | 'more' | 'firstNight'
+/** The panels Settings & More opens over the title screen; closing one comes back to Settings & More. */
+const MORE_PANELS: readonly Overlay[] = ['record', 'achievements', 'rules']
 /** Overlays that cover the table and hold play until they close. */
 const PAUSING: readonly Overlay[] = ['card', 'help', 'pause', 'rules']
 
@@ -202,6 +204,8 @@ export interface TableUi {
   napping: Seat[]
   /** The automatic-table animation at the start of a game (speed 1 full, lower is faster). */
   ritual: null | { startedAt: number; speed: number; sweep: boolean }
+  /** What's open came from Settings & More, so closing it goes back there rather than to the title. */
+  backToMore: boolean
 }
 
 // Point storage at the remembered player before loading anything of theirs.
@@ -250,6 +254,7 @@ let ui: TableUi = {
   jolt: [],
   napping: [],
   distracted: [],
+  backToMore: false,
 }
 
 const listeners = new Set<() => void>()
@@ -364,7 +369,40 @@ export function seatName(seat: Seat): string {
 
 export function goTo(screen: Screen) {
   if (screen !== 'table') stopTimers()
-  set({ screen, overlay: null })
+  // Back from Settings or the card, when Settings & More opened them, lands on Settings & More again.
+  const back = screen === 'menu' && ui.backToMore && (ui.screen === 'settings' || ui.screen === 'card')
+  set({ screen, overlay: back ? 'more' : null, backToMore: false })
+}
+
+/** Where Settings & More can take you. */
+export type MoreDestination = 'settings' | 'card' | 'record' | 'achievements' | 'rules'
+
+/** Opens one of Settings & More's destinations; closing it comes back to Settings & More. */
+export function openFromMore(dest: MoreDestination) {
+  if (dest === 'settings' || dest === 'card') set({ screen: dest, overlay: null, backToMore: true })
+  else set({ overlay: dest, backToMore: true })
+}
+
+/** A first-timer: no lessons, no games, and never said they know how to play. */
+export function isFirstTime(u: Pick<TableUi, 'progress' | 'stats'> = ui): boolean {
+  return !u.progress.skippedTutorial && u.progress.lessonsDone.length === 0 && u.stats.games === 0
+}
+
+/** New Game Night: a first-timer is asked about Gary's lessons first; everyone else goes to setup. */
+export function openNewGameNight() {
+  if (isFirstTime()) set({ overlay: 'firstNight' })
+  else goTo('setup')
+}
+
+/**
+ * The first-timer's answer: the lessons, or on to Game Night setup (also what dismissing the question
+ * does), with a reminder of where the lessons live. Either way they aren't asked again.
+ */
+export function answerFirstNight(learn: boolean) {
+  if (learn) return openHappyHour()
+  skipTutorial()
+  goTo('setup')
+  toast("Gary's lessons are always on the main menu, under Learn to Play.", 5000)
 }
 
 export function chooseCard(cardId: string) {
@@ -403,13 +441,15 @@ function tensionOf(view: SeatView): number {
 }
 
 export function setOverlay(overlay: Overlay) {
-  set({ overlay })
+  // Closing a panel that Settings & More opened goes back to Settings & More.
+  if (overlay === null && ui.backToMore && ui.screen === 'menu' && MORE_PANELS.includes(ui.overlay)) return set({ overlay: 'more', backToMore: false })
+  set(overlay === null || overlay === 'more' ? { overlay, backToMore: false } : { overlay })
 }
 
-export function toast(text: string) {
+export function toast(text: string, ms = 2600) {
   clearTimeout(toastTimer)
   set({ toast: { id: ++toastId, text } })
-  toastTimer = setTimeout(() => set({ toast: null }), 2600)
+  toastTimer = setTimeout(() => set({ toast: null }), ms)
 }
 
 // ---- game lifecycle ----
@@ -1220,8 +1260,12 @@ function recordProgress(night: GameNight, game: GameState): Progress {
     p.mahjonggs++
     if (r.jokerless) p.jokerlessWins++
     if (unlock(p, 'pip')) unlocked.push('Unlocked: Little Pip! A tiny silhouette steps into the light.')
+    if (unlockByMahjonggs(p).includes('lin')) unlocked.push('Unlocked: Grandmaster Lin! She has decided you are worth her time.')
   }
-  // The newcomers open after 1, 2, 4, 8, 12 and 16 finished games (Vizige is open from the start).
+  // Rhonda opens on a game finished at the fastest speed, Captain Shell on a wall game.
+  for (const id of unlockByGame(p, { fastest: ui.settings.speed === SPEEDS.length - 1, wallGame: r.winner === null && r.reason === 'wall' }))
+    unlocked.push(id === 'rhonda' ? 'Unlocked: Rhonda Rush! Finally, a table that keeps up.' : 'Unlocked: Captain Shell! Nobody won. He loved every minute.')
+  // The newcomers open after 4, 8, 12 and 16 finished games (Vizige, the Troll and the Bigfoot are open from the start).
   const newcomers = unlockByGames(p)
   if (newcomers.length === 1) unlocked.push(NEWCOMER_UNLOCKED[newcomers[0]] ?? `Unlocked: ${character(newcomers[0]).name}!`)
   else if (newcomers.length > 1) unlocked.push(`Unlocked: ${listNames(newcomers.map((id) => character(id).name))}! The table just got bigger.`)
@@ -1236,8 +1280,6 @@ function recordProgress(night: GameNight, game: GameState): Progress {
       if (!p.beaten.includes(id)) p.beaten.push(id)
       if (character(id).stars >= 3 && unlock(p, 'pearl')) unlocked.push('Unlocked: Great-Grandma Pearl! She woke up for this.')
     }
-    if (mine === 0 && (night.setup.venue ?? 'home-game') === 'home-game' && unlock(p, 'archie')) unlocked.push('Unlocked: Archie! Woof woof woof woof.')
-    if (ids.includes('biscuit') && unlock(p, 'leo')) unlocked.push('Unlocked: Leo! Biscuit brought his buddy.')
   }
   unlocked.forEach((text, i) =>
     setTimeout(() => {
@@ -1295,8 +1337,6 @@ function recordProgress(night: GameNight, game: GameState): Progress {
 
 /** What the unlock toast says for each newcomer, when one opens on its own. */
 const NEWCOMER_UNLOCKED: Partial<Record<CharacterId, string>> = {
-  troll: 'Unlocked: The Troll! He climbed out from under the bridge.',
-  bigfoot: 'Unlocked: The Bigfoot! Blurry, but definitely at the table.',
   frazzle: "Unlocked: Dr. Frazzle Heron! He's listening.",
   ike: 'Unlocked: Ike Isotope! Lab coat on.',
   kapow: 'Unlocked: Captain Kapow! The table is safe now.',

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { lesson } from '../tutorial/lessons'
 import {
+  answerFirstNight,
   cancelCall,
   lessonStep,
   declareMahjongg,
@@ -56,7 +57,9 @@ export function useKeys() {
       }
       if (e.key === 'Escape') {
         e.preventDefault()
-        if (ui.overlay) setOverlay(null)
+        // Dismissing the first-timer's question means "I know how to play": on to setup, with a reminder.
+        if (ui.overlay === 'firstNight') answerFirstNight(false)
+        else if (ui.overlay) setOverlay(null)
         else if (ui.screen === 'table') setOverlay('pause')
         else if (ui.screen === 'card') goTo('menu')
         return

@@ -91,10 +91,18 @@ export function saveProgress(p: Progress) {
   save(scoped('progress'), p)
 }
 
-/** Is this character open to play? The newcomers open once you've finished enough games. */
+/**
+ * Is this character open to play? The newcomers open once you've finished enough games, and Lin once
+ * you've won enough Mah Jonggs.
+ */
 export function isUnlocked(p: Progress, id: CharacterId): boolean {
   const c = CAST.find((x) => x.id === id)!
-  return !c.unlock || p.unlocked.includes(id) || (c.unlockAfterGames !== undefined && gamesFinished(p) >= c.unlockAfterGames)
+  return (
+    !c.unlock ||
+    p.unlocked.includes(id) ||
+    (c.unlockAfterGames !== undefined && gamesFinished(p) >= c.unlockAfterGames) ||
+    (c.unlockAfterMahjonggs !== undefined && p.mahjonggs >= c.unlockAfterMahjonggs)
+  )
 }
 
 /**
@@ -104,6 +112,25 @@ export function isUnlocked(p: Progress, id: CharacterId): boolean {
 export function unlockByGames(p: Progress): CharacterId[] {
   const n = gamesFinished(p)
   return CAST.filter((c) => c.unlockAfterGames !== undefined && n >= c.unlockAfterGames && unlock(p, c.id)).map((c) => c.id)
+}
+
+/**
+ * Characters whose Mah Jongg count is reached but who haven't been announced yet (Lin): like
+ * unlockByGames, each is added to `unlocked` and returned, in cast order.
+ */
+export function unlockByMahjonggs(p: Progress): CharacterId[] {
+  return CAST.filter((c) => c.unlockAfterMahjonggs !== undefined && p.mahjonggs >= c.unlockAfterMahjonggs && unlock(p, c.id)).map((c) => c.id)
+}
+
+/**
+ * Characters a finished game opens by how it went: Rhonda Rush for one played at the fastest speed,
+ * Captain Shell for a wall game. Each is added to `unlocked` (so the fanfare plays once) and returned.
+ */
+export function unlockByGame(p: Progress, game: { fastest: boolean; wallGame: boolean }): CharacterId[] {
+  const out: CharacterId[] = []
+  if (game.fastest && unlock(p, 'rhonda')) out.push('rhonda')
+  if (game.wallGame && unlock(p, 'shell')) out.push('shell')
+  return out
 }
 
 /** Unlocks a character; returns true if it was newly unlocked. */

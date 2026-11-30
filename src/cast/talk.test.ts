@@ -225,14 +225,16 @@ describe('the seven newcomers', () => {
     expect(BY.kapow.signatureEmoji).toEqual(['🦇', '⚡', '🎸'])
   })
 
-  it('unlock by games finished: Vizige from the start, then 1, 2, 4, 8, 12 and 16', () => {
-    expect(BY.vizige.unlock).toBeUndefined()
-    expect(BY.vizige.unlockAfterGames).toBeUndefined()
-    const after = (['troll', 'bigfoot', 'frazzle', 'ike', 'kapow', 'lenin'] as const).map((id) => BY[id].unlockAfterGames)
-    expect(after).toEqual([1, 2, 4, 8, 12, 16])
-    for (const id of NEWCOMERS.slice(1)) expect(BY[id].unlock?.hint, id).toMatch(/Finish/)
+  it('unlock by games finished: Vizige, the Troll and the Bigfoot from the start, then 4, 8, 12 and 16', () => {
+    for (const id of ['vizige', 'troll', 'bigfoot'] as const) {
+      expect(BY[id].unlock, id).toBeUndefined()
+      expect(BY[id].unlockAfterGames, id).toBeUndefined()
+    }
+    const counted = ['frazzle', 'ike', 'kapow', 'lenin'] as const
+    expect(counted.map((id) => BY[id].unlockAfterGames)).toEqual([4, 8, 12, 16])
+    for (const id of counted) expect(BY[id].unlock?.hint, id).toMatch(/Finish/)
     // Nobody else unlocks by games finished.
-    for (const c of CAST) if (!NEWCOMERS.includes(c.id)) expect(c.unlockAfterGames, c.id).toBeUndefined()
+    for (const c of CAST) if (!(counted as readonly string[]).includes(c.id)) expect(c.unlockAfterGames, c.id).toBeUndefined()
   })
 
   it('speak English, Mandarin, emoji or "Who am I?", and the four who moved to English did', () => {

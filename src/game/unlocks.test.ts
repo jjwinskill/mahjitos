@@ -1,6 +1,6 @@
 import family from 'virtual:family'
 import { describe, expect, it } from 'vitest'
-import { CLASSIC, EMERALD_CITY, EVERGREEN, MAHJITOS, NEON, ORBIT, TILE_SETS, tileSetById } from '../art/tileSets'
+import { CLASSIC, EVERGREEN, MAHJITOS, NEON, ORBIT, TILE_SETS, tileSetById } from '../art/tileSets'
 import { CAST } from '../cast/cast'
 import type { Progress } from './progress'
 import { soundFor } from './sound'
@@ -34,7 +34,7 @@ describe('tile set unlocks', () => {
   })
 
   it('starts each venue on its kit set (docs/plan-qol.md, Q11)', () => {
-    expect(tileSetFor(undefined, 'home-game', fresh)).toBe(EMERALD_CITY)
+    expect(tileSetFor(undefined, 'home-game', fresh)).toBe(CLASSIC)
     expect(tileSetFor(undefined, 'havana-patio', fresh)).toBe(MAHJITOS)
     expect(tileSetFor(undefined, 'night-lounge', fresh)).toBe(NEON)
     expect(tileSetFor(undefined, 'rainier-lodge', fresh)).toBe(EVERGREEN)

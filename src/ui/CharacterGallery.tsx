@@ -49,7 +49,7 @@ function Stars({ n }: { n: number }) {
 export function CharacterGallery({ onClose }: { onClose: () => void }) {
   const { progress } = useTable()
   const games = gamesFinished(progress)
-  const entries = CAST.map((c) => galleryEntry(c, characterUnlocked(c.id), games))
+  const entries = CAST.map((c) => galleryEntry(c, characterUnlocked(c.id), games, progress.mahjonggs))
   const [pick, setPick] = useState<CharacterId>(entries.find((e) => e.state === 'open')?.id ?? CAST[0].id)
   useEscape(onClose)
   const open = entries.filter((e) => e.state === 'open').length

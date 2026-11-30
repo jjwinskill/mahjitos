@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { CAST } from '../cast/cast'
 import { isTileSetUnlocked } from './tileSetUnlocks'
 import { tileSetById } from '../art/tileSets'
-import { FIRST_CAST, beatEveryone, countFinishedGame, gamesFinished, isUnlocked, migrateProgress, unlockByGames, type Progress } from './progress'
+import { FIRST_CAST, beatEveryone, countFinishedGame, gamesFinished, isUnlocked, migrateProgress, unlockByGame, unlockByGames, unlockByMahjonggs, type Progress } from './progress'
 
 const fresh: Progress = { unlocked: [], mahjonggs: 0, jokerlessWins: 0, beaten: [], lessonsDone: [], skippedTutorial: false }
 
@@ -23,32 +23,61 @@ describe('games finished', () => {
   })
 })
 
-describe('the newcomers unlock by games finished', () => {
-  const NEWCOMERS = ['troll', 'bigfoot', 'frazzle', 'ike', 'kapow', 'lenin'] as const
+describe('the starting roster (Josh, 2026-11-30)', () => {
+  it('opens twelve from the start, Archie, Leo, the Troll and the Bigfoot among them', () => {
+    const open = CAST.filter((c) => isUnlocked(fresh, c.id)).map((c) => c.id)
+    expect(open).toEqual(['biscuit', 'bubbles', 'hoot', 'web', 'gary', 'jimothy', 'cloudy', 'archie', 'leo', 'vizige', 'troll', 'bigfoot'])
+  })
 
-  it('opens each one at its count, and Vizige from the start', () => {
+  it('locks nine, Rhonda, Shell and Lin among them, each with a hint', () => {
+    const locked = CAST.filter((c) => !isUnlocked(fresh, c.id))
+    expect(locked.map((c) => c.id)).toEqual(['rhonda', 'lin', 'shell', 'pearl', 'pip', 'frazzle', 'ike', 'kapow', 'lenin'])
+    for (const c of locked) expect(c.unlock?.hint, c.id).toBeTruthy()
+  })
+
+  it('opens Rhonda on a game at the fastest speed and Captain Shell on a wall game, once each', () => {
+    const p: Progress = { ...fresh, unlocked: [] }
+    expect(unlockByGame(p, { fastest: false, wallGame: false })).toEqual([])
+    expect(unlockByGame(p, { fastest: true, wallGame: false })).toEqual(['rhonda'])
+    expect(unlockByGame(p, { fastest: true, wallGame: true })).toEqual(['shell'])
+    expect(unlockByGame(p, { fastest: true, wallGame: true })).toEqual([])
+    expect(isUnlocked(p, 'rhonda') && isUnlocked(p, 'shell')).toBe(true)
+  })
+
+  it('opens Lin at three Mah Jonggs, announced once', () => {
+    expect(isUnlocked({ ...fresh, mahjonggs: 2 }, 'lin')).toBe(false)
+    expect(isUnlocked({ ...fresh, mahjonggs: 3 }, 'lin')).toBe(true)
+    const p: Progress = { ...fresh, unlocked: [], mahjonggs: 2 }
+    expect(unlockByMahjonggs(p)).toEqual([])
+    p.mahjonggs++
+    expect(unlockByMahjonggs(p)).toEqual(['lin'])
+    expect(unlockByMahjonggs(p)).toEqual([])
+  })
+})
+
+describe('the newcomers unlock by games finished', () => {
+  const NEWCOMERS = ['frazzle', 'ike', 'kapow', 'lenin'] as const
+
+  it('opens each one at its count; Vizige, the Troll and the Bigfoot from the start', () => {
     const at = (n: number) => NEWCOMERS.filter((id) => isUnlocked({ ...fresh, gamesFinished: n }, id))
-    expect(isUnlocked(fresh, 'vizige')).toBe(true)
-    expect(at(0)).toEqual([])
-    expect(at(1)).toEqual(['troll'])
-    expect(at(3)).toEqual(['troll', 'bigfoot'])
-    expect(at(4)).toEqual(['troll', 'bigfoot', 'frazzle'])
-    expect(at(11)).toEqual(['troll', 'bigfoot', 'frazzle', 'ike'])
-    expect(at(12)).toEqual(['troll', 'bigfoot', 'frazzle', 'ike', 'kapow'])
+    for (const id of ['vizige', 'troll', 'bigfoot'] as const) expect(isUnlocked(fresh, id), id).toBe(true)
+    expect(at(3)).toEqual([])
+    expect(at(4)).toEqual(['frazzle'])
+    expect(at(11)).toEqual(['frazzle', 'ike'])
+    expect(at(12)).toEqual(['frazzle', 'ike', 'kapow'])
     expect(at(16)).toEqual([...NEWCOMERS])
     // The others still unlock their own way.
     expect(isUnlocked({ ...fresh, gamesFinished: 99 }, 'pearl')).toBe(false)
+    expect(isUnlocked({ ...fresh, gamesFinished: 99 }, 'lin')).toBe(false)
   })
 
   it('announces each one once, as its count is reached', () => {
-    const p: Progress = { ...fresh, unlocked: [] }
+    const p: Progress = { ...fresh, unlocked: [], gamesFinished: 3 }
     expect(unlockByGames(p)).toEqual([])
     countFinishedGame(p)
-    expect(unlockByGames(p)).toEqual(['troll'])
+    expect(unlockByGames(p)).toEqual(['frazzle'])
     expect(unlockByGames(p)).toEqual([])
-    countFinishedGame(p)
-    expect(unlockByGames(p)).toEqual(['bigfoot'])
-    expect(p.unlocked).toEqual(['troll', 'bigfoot'])
+    expect(p.unlocked).toEqual(['frazzle'])
   })
 
   it('brings an older save that already has the games in all at once', () => {

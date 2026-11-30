@@ -158,9 +158,13 @@ export function presetOf(rules: TableRules): TablePresetId | null {
   return TABLE_PRESETS.find((p) => same(p.rules, rules))?.id ?? null
 }
 
-/** The table rules a card suggests: its own (a card file may name some), or else "Our table". */
+/**
+ * The table rules a card suggests: its own (a card file may name some), or else "By the book", the
+ * standard game (8 jokers, no blanks) that anyone who has played American Mah Jongg knows. "Our
+ * table" (10 jokers, 4 blanks) is one click away in setup.
+ */
 export function suggestedTable(file: Pick<CardFile, 'tableRules'>): TableRules {
-  return validTable({ ...OUR_TABLE, ...file.tableRules })
+  return validTable({ ...BY_THE_BOOK, ...file.tableRules })
 }
 
 /** Anything unknown (an old or hand-edited save) back to "By the book"'s value. */

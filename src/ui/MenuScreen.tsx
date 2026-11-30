@@ -12,7 +12,7 @@ import { AboutScreen } from './AboutScreen'
 import { defaultCardId } from '../cards/registry'
 
 /**
- * The title screen. The first time it appears in a visit it plays the intro (src/game/intro.ts):
+ * The title screen. The first time it appears in a page load it plays the intro (src/game/intro.ts):
  * "Press start" if sound is still locked, then a four-second boot-up that animates this screen's own
  * title into place, so the menu simply pops in when it ends.
  */

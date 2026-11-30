@@ -16,21 +16,20 @@ import {
   type IntroEnv,
 } from './intro'
 
-const fresh: IntroEnv = { forced: false, seen: false, still: false, reducedMotion: false }
+const fresh: IntroEnv = { forced: false, still: false, reducedMotion: false }
 
 describe('when the intro plays', () => {
-  it('plays on a fresh visit', () => {
+  it('plays on every page load, reloads included', () => {
     expect(introWanted(fresh)).toBe(true)
   })
 
-  it('skips when already seen this visit, with the still background, or with reduced motion', () => {
-    expect(introWanted({ ...fresh, seen: true })).toBe(false)
+  it('skips with the still background or with reduced motion', () => {
     expect(introWanted({ ...fresh, still: true })).toBe(false)
     expect(introWanted({ ...fresh, reducedMotion: true })).toBe(false)
   })
 
   it('always plays with ?intro', () => {
-    expect(introWanted({ forced: true, seen: true, still: true, reducedMotion: true })).toBe(true)
+    expect(introWanted({ forced: true, still: true, reducedMotion: true })).toBe(true)
   })
 })
 
@@ -70,7 +69,7 @@ describe('intro phases', () => {
   })
 
   it('stays off when not wanted', () => {
-    beginIntroWith({ ...fresh, seen: true }, false)
+    beginIntroWith({ ...fresh, still: true }, false)
     expect(introState().phase).toBe('off')
   })
 

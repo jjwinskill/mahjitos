@@ -8,7 +8,7 @@ import { Intro, IntroTitle, introTimingVars } from './Intro'
 /**
  * Who's playing? Everyone on this computer gets their own record, settings and unlocks. A first visit
  * starts here (there's no player yet), so it opens like the title screen: Press start, then the intro,
- * and the players pop in at the handoff. The intro plays once a visit, whichever screen comes first.
+ * and the players pop in at the handoff. The intro plays once a page load, on whichever screen comes first.
  */
 export function PlayersScreen() {
   const { account, settings } = useTable()

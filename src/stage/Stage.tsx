@@ -63,7 +63,10 @@ export function Stage({ scene, overlay }: StageProps) {
     >
       <Application
         resizeTo={frameRef}
-        background={0x9ee6c4}
+        // The page's dark, not a color of its own: Pixi clears the canvas before the scene mounts, and
+        // a pale color there flashed on every reload that skipped the intro. Every scene and screen
+        // paints its own background over it.
+        background={0x10181d}
         antialias={false}
         // Snap every sprite to whole screen pixels: pixel art moving slowly across a stage scaled by a
         // fraction otherwise lands on uneven pixel steps and judders (the title screen's parade).

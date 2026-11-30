@@ -5,7 +5,7 @@
  * on, and the menu pops in. Its last frame is the title screen itself, so there's no seam.
  *
  * Phases:
- * - **off**: no intro on screen (not wanted, already played, or finished).
+ * - **off**: no intro on screen (not wanted, already played this page load, or finished).
  * - **press**: a "Press start" screen. Browsers block sound until a click or key press, and a
  *   returning player lands straight on the title screen, so one press unlocks the sound first.
  * - **playing**: the animation (src/ui/Intro.tsx, src/ui/intro.css) and its sting (src/audio/intro.ts).
@@ -108,41 +108,24 @@ export function sceneGlassesShown(phase: IntroPhase): boolean {
 export interface IntroEnv {
   /** `?intro` in the address. */
   forced: boolean
-  /** Already played in this browser tab. */
-  seen: boolean
   /** Settings has the still background on. */
   still: boolean
   /** The computer asks for reduced motion. */
   reducedMotion: boolean
 }
 
+/**
+ * The intro plays on every page load (Josh, 2026-11-30): its dark cover also keeps the start-up from
+ * showing while the game loads. Only the still background and a request for reduced motion skip it.
+ */
 export function introWanted(env: IntroEnv): boolean {
-  return env.forced || (!env.seen && !env.still && !env.reducedMotion)
-}
-
-const SEEN_KEY = 'mahjitos:intro-seen'
-
-function readSeen(): boolean {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-function markSeen(): void {
-  try {
-    sessionStorage.setItem(SEEN_KEY, '1')
-  } catch {
-    // Private mode or no storage: the intro may play again next load, which is fine.
-  }
+  return env.forced || (!env.still && !env.reducedMotion)
 }
 
 function currentEnv(still: boolean): IntroEnv {
   const w = typeof window === 'undefined' ? undefined : window
   return {
     forced: !!w && new URLSearchParams(w.location.search).has('intro'),
-    seen: readSeen(),
     still,
     reducedMotion: !!w?.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
   }
@@ -157,7 +140,6 @@ export function beginIntroWith(env: IntroEnv, audioReady: boolean): void {
   if (decided) return
   decided = true
   if (!introWanted(env)) return
-  markSeen()
   if (audioReady) start()
   else set({ phase: 'press', pressed: false })
 }

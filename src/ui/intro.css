@@ -1,0 +1,409 @@
+/*
+ * The title intro (src/ui/Intro.tsx). Times arrive from src/game/intro.ts as custom properties on
+ * the title screen's root. Most keyframes are frames: with step-end timing each one holds until
+ * the next, so things move in steps like a 16-bit console instead of gliding. At 30 frames a
+ * second, one frame is 0.033 s. Positions are in stage units (1280 x 720), mostly multiples of 4,
+ * the size of one pixel of the game's art.
+ */
+
+.intro,
+.intro * {
+  pointer-events: none;
+}
+
+.intro {
+  position: absolute;
+  inset: 0;
+}
+
+/* The dark screen everything starts on. The room fades up through it in six steps. It overhangs
+   the stage so the screen shake never shows an edge. */
+.intro-cover {
+  position: absolute;
+  inset: -24px;
+  background: #10181d;
+}
+.intro-run .intro-cover {
+  animation: intro-reveal var(--reveal-length) step-end var(--reveal) forwards;
+}
+@keyframes intro-reveal {
+  0% { opacity: 1; }
+  16.7% { opacity: 0.83; }
+  33.3% { opacity: 0.67; }
+  50% { opacity: 0.5; }
+  66.7% { opacity: 0.33; }
+  83.3% { opacity: 0.17; }
+  100% { opacity: 0; }
+}
+
+/* ── Press start ── */
+
+.intro-press {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 300px;
+  text-align: center;
+}
+.intro-press-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 48px;
+  letter-spacing: 6px;
+  color: var(--cream);
+  text-shadow: 0 4px 0 #000;
+  animation: intro-blink 1.1s step-end infinite;
+}
+.intro-press.pressed .intro-press-title {
+  color: var(--lime);
+  animation-duration: 0.1s;
+}
+.intro-press-hint {
+  margin-top: 16px;
+  font-size: 18px;
+  color: var(--mint);
+  opacity: 0.7;
+}
+@keyframes intro-blink {
+  0% { opacity: 1; }
+  64% { opacity: 0; }
+}
+
+/* ── The beams drop and become the mojitos ── */
+
+.intro-drop {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+/* A streak of light (mint edges, cream core) falls in three frames and squashes as it lands. */
+.intro-beam {
+  position: absolute;
+  left: -4px;
+  top: 0;
+  width: 8px;
+  height: 96px;
+  background: linear-gradient(90deg, var(--mint) 0 2px, var(--cream) 2px 6px, var(--mint) 6px);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: intro-beam 0.2s step-end var(--at) forwards;
+}
+@keyframes intro-beam {
+  0% { opacity: 1; transform: translateY(-40px); }
+  16.7% { transform: translateY(24px); }
+  33.3% { transform: translateY(88px); }
+  50% { transform: translateY(112px); }
+  66.7% { transform: translateY(112px) scaleY(0.5); }
+  83.3% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* The glass builds up from the bottom in slices, white-hot at first, then squashes and stretches. */
+.intro-glass {
+  position: absolute;
+  left: -36px;
+  top: 112px;
+  width: 72px;
+  height: 96px;
+  image-rendering: pixelated;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation:
+    intro-materialize var(--materialize) step-end calc(var(--at) + var(--fall)) forwards,
+    intro-settle 0.2s step-end calc(var(--at) + var(--fall) + var(--materialize)) forwards;
+}
+@keyframes intro-materialize {
+  0% { opacity: 1; clip-path: inset(83% 0 0 0); filter: brightness(3); }
+  16.7% { clip-path: inset(67% 0 0 0); }
+  33.3% { clip-path: inset(50% 0 0 0); filter: brightness(3); }
+  50% { clip-path: inset(33% 0 0 0); filter: none; }
+  66.7% { clip-path: inset(17% 0 0 0); }
+  83.3% { clip-path: inset(0 0 0 0); }
+  100% { opacity: 1; clip-path: none; filter: none; }
+}
+@keyframes intro-settle {
+  0% { transform: scale(1.08, 0.85); }
+  33.3% { transform: scale(0.95, 1.08); }
+  66.7% { transform: scale(1.02, 0.97); }
+  100% { transform: none; }
+}
+
+/* A flat flash along the landing, and a four-point sparkle. */
+.intro-land {
+  position: absolute;
+  left: -52px;
+  top: 200px;
+  width: 104px;
+  height: 8px;
+  background: var(--cream);
+  opacity: 0;
+  animation: intro-land 0.133s step-end calc(var(--at) + var(--fall)) forwards;
+}
+@keyframes intro-land {
+  0% { opacity: 1; transform: scaleX(0.6); }
+  25% { transform: scaleX(1); }
+  50% { transform: scaleX(1.3) scaleY(0.5); background: var(--mint); }
+  75% { opacity: 0; }
+  100% { opacity: 0; }
+}
+.intro-spark {
+  position: absolute;
+  left: -16px;
+  top: 188px;
+  width: 32px;
+  height: 32px;
+  opacity: 0;
+  animation: intro-spark 0.2s step-end calc(var(--at) + var(--fall)) forwards;
+}
+.intro-spark::before,
+.intro-spark::after {
+  content: '';
+  position: absolute;
+  background: var(--cream);
+}
+.intro-spark::before {
+  left: 14px;
+  top: 0;
+  width: 4px;
+  height: 32px;
+}
+.intro-spark::after {
+  left: 0;
+  top: 14px;
+  width: 32px;
+  height: 4px;
+}
+@keyframes intro-spark {
+  0% { opacity: 1; transform: scale(0.5); }
+  16.7% { transform: scale(1); }
+  33.3% { transform: scale(1.5) rotate(45deg); }
+  50% { transform: scale(1) rotate(45deg); }
+  66.7% { transform: scale(0.5); }
+  83.3% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* ── Ribbons twist in and squeeze into a bar where the logo will land ── */
+
+.intro-ribbons {
+  position: absolute;
+  left: 640px;
+  top: 142px;
+  width: 0;
+  height: 0;
+}
+
+/* Each ribbon slides in from one side, stepping, its rows drifting toward the logo's line. */
+.intro-ribbon {
+  position: absolute;
+  left: -280px;
+  top: -6px;
+  width: 560px;
+  height: 12px;
+  opacity: 0;
+  animation:
+    intro-ribbon-in calc(var(--bar) - var(--ribbons)) steps(2, end) var(--ribbons) forwards,
+    intro-gone 0s var(--bar) forwards;
+}
+@keyframes intro-ribbon-in {
+  0% { opacity: 1; transform: translate(calc(var(--dir) * 1304px), var(--dy)); }
+  30% { transform: translate(calc(var(--dir) * 760px), var(--dy)); }
+  55% { transform: translate(calc(var(--dir) * 384px), calc(var(--dy) * 0.75)); }
+  75% { transform: translate(calc(var(--dir) * 136px), calc(var(--dy) * 0.5)); }
+  90% { transform: translate(calc(var(--dir) * 40px), calc(var(--dy) * 0.25)); }
+  100% { opacity: 1; transform: translate(0, 0); }
+}
+
+/* The spin: the ribbon flips edge-on and back (12, 8, 4, 8 px tall). */
+.intro-twist {
+  height: 12px;
+  animation: intro-twist 0.267s step-end var(--twist-delay) infinite;
+}
+@keyframes intro-twist {
+  0% { transform: scaleY(1); }
+  25% { transform: scaleY(0.667); }
+  50% { transform: scaleY(0.333); }
+  75% { transform: scaleY(0.667); }
+}
+
+/* Three 4 px rows, each wobbling sideways a step behind the last (a raster wobble), with their
+   colors cycling along the ribbon. */
+.intro-twist > i {
+  display: block;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--c1) 0 16px, var(--c2) 16px 32px, var(--c3) 32px 48px);
+  animation:
+    intro-wobble 0.267s step-end infinite,
+    intro-cycle 0.2s steps(3) infinite;
+}
+.intro-twist > i:nth-child(2) {
+  animation-delay: -0.067s, -0.067s;
+}
+.intro-twist > i:nth-child(3) {
+  animation-delay: -0.133s, -0.133s;
+}
+@keyframes intro-wobble {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(8px); }
+  50% { transform: translateX(0); }
+  75% { transform: translateX(-8px); }
+}
+@keyframes intro-cycle {
+  to { background-position: 48px 0; }
+}
+
+/* The bar the ribbons become: flickering white and cream, thinning, gone at the slam. */
+.intro-bar {
+  position: absolute;
+  left: -258px;
+  top: -6px;
+  width: 516px;
+  height: 12px;
+  background: var(--cream);
+  opacity: 0;
+  animation: intro-bar calc(var(--slam) - var(--bar)) step-end var(--bar) forwards;
+}
+@keyframes intro-bar {
+  0% { opacity: 1; transform: scaleY(1); }
+  20% { background: #fff; }
+  40% { background: var(--cream); transform: scaleY(0.667); }
+  60% { background: #fff; }
+  80% { background: var(--cream); transform: scaleY(0.333); }
+  100% { opacity: 0; }
+}
+
+@keyframes intro-gone {
+  to { visibility: hidden; }
+}
+
+/* ── The slam ── */
+
+/* No white flash at the slam: when the game is still loading, the browser held it on screen for
+   over half a second and it hid the title (Josh, 2026-11-30). The shake, glint and leaves carry it. */
+
+/* The real title drops in big and snaps to size. */
+.menu-title {
+  position: relative;
+}
+.intro-run .menu-title {
+  opacity: 0;
+  animation: intro-slam 0.133s step-end var(--slam) forwards;
+}
+@keyframes intro-slam {
+  0% { opacity: 1; transform: scale(1.15); }
+  25% { transform: scale(1.06); }
+  50% { transform: scale(0.97); }
+  75% { transform: scale(1); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* The whole screen shakes for six frames, dying out. */
+.intro-run {
+  animation: intro-shake 0.2s step-end var(--slam);
+}
+@keyframes intro-shake {
+  0% { transform: translate(6px, -4px); }
+  16.7% { transform: translate(-6px, 4px); }
+  33.3% { transform: translate(4px, 2px); }
+  50% { transform: translate(-4px, -2px); }
+  66.7% { transform: translate(2px, 0); }
+  83.3% { transform: translate(-2px, 0); }
+  100% { transform: none; }
+}
+
+/* Leaves and lime wedges fly out from behind the logo, spinning, and off the screen. */
+.intro-burst {
+  position: absolute;
+  left: 640px;
+  top: 142px;
+  width: 0;
+  height: 0;
+}
+.intro-burst img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  opacity: 0;
+  animation: intro-fly 0.6s steps(9) var(--slam) forwards;
+}
+@keyframes intro-fly {
+  0% { opacity: 1; transform: translate(-50%, -50%); }
+  100% { opacity: 1; transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(var(--r)); }
+}
+
+/* A glint sweeps across the letters only, in eight steps. */
+.intro-glint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(115deg, transparent 0 44%, #fff 44% 50%, var(--lime) 50% 53%, transparent 53% 100%) no-repeat;
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  animation: intro-glint 0.4s steps(8) var(--glint) forwards;
+}
+@keyframes intro-glint {
+  0% { opacity: 1; background-position: 100% 0; }
+  100% { opacity: 1; background-position: 0 0; }
+}
+
+/* ── The tagline types on, and "twist" wobbles ── */
+
+.menu-tagline .ch,
+.tagline-twist {
+  display: inline-block;
+}
+.intro-run .menu-tagline .ch {
+  opacity: 0;
+  animation: intro-pop 0.067s step-end calc(var(--tagline) + var(--i) * var(--letter)) forwards;
+}
+@keyframes intro-pop {
+  0% { opacity: 1; transform: scale(0.5); }
+  50% { transform: scale(1.2); }
+  100% { opacity: 1; transform: none; }
+}
+.tagline-twist {
+  transform-origin: 50% 80%;
+}
+.intro-run .tagline-twist {
+  animation: intro-twist-word 0.267s step-end var(--twist);
+}
+@keyframes intro-twist-word {
+  0% { transform: rotate(-8deg); }
+  25% { transform: rotate(6deg); }
+  50% { transform: rotate(-3deg); }
+  75% { transform: rotate(1deg); }
+  100% { transform: none; }
+}
+
+/* ── The menu pops in at the handoff (the game's own bouncy motion, not steps) ── */
+
+.menu-pop,
+.menu-pop-col > * {
+  animation: intro-menu-pop 0.32s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}
+.menu-pop-col > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.menu-pop-col > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.menu-pop-col > :nth-child(4) {
+  animation-delay: 180ms;
+}
+.menu-pop.menu-pop-late {
+  animation-delay: 200ms;
+}
+@keyframes intro-menu-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+}

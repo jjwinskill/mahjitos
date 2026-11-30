@@ -1,0 +1,41 @@
+:root {
+  --mint: #9ee6c4;
+  --mint-deep: #3fae8a;
+  --lime: #c8f169;
+  --rum: #6b3f24;
+  --coral: #ff7a6b;
+  --cream: #fff6e3;
+  --ink: #1d2b33;
+  /* Nunito for everything you read; Pixelify Sans only for the big pixel title. PingFang
+     covers Lin's Chinese. */
+  --font-ui: 'Nunito', 'PingFang SC', system-ui, sans-serif;
+  --font-title: 'Pixelify Sans', 'PingFang SC', system-ui, sans-serif;
+  font-family: var(--font-ui);
+}
+
+h1,
+.finale-title {
+  font-family: var(--font-title);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #10181d;
+  color: var(--cream);
+  -webkit-font-smoothing: none;
+  user-select: none;
+}
+
+canvas {
+  image-rendering: pixelated;
+  display: block;
+}

@@ -1,0 +1,467 @@
+{
+  "id": "practice-card",
+  "name": "The Mahjitos Card",
+  "year": 2026,
+  "publisher": "Mahjitos",
+  "ruleSet": "big-card",
+  "sections": [
+    {
+      "name": "2026",
+      "note": "Soap is the 0. These numbers only",
+      "lines": [
+        {
+          "line": 1,
+          "value": 40,
+          "note": "Any 1 suit",
+          "variants": [{ "groups": ["FFF", "2222:a", "000", "6666:a"] }]
+        },
+        {
+          "line": 2,
+          "value": 45,
+          "note": "Any 2 suits",
+          "variants": [{ "groups": ["2222:a", "000", "2222:b", "666:b"] }]
+        },
+        {
+          "line": 3,
+          "value": 25,
+          "note": "Any 2 suits; flowers -or- dragons that match the pungs",
+          "variants": [
+            { "groups": ["2026:a", "222:b", "666:b", "FFFF"] },
+            { "groups": ["2026:a", "222:b", "666:b", "DDDD:b"] }
+          ]
+        },
+        {
+          "line": 4,
+          "value": 45,
+          "note": "Any 2 suits; the Soap quint needs a joker",
+          "variants": [{ "groups": ["222:a", "00000", "222:b", "666:b"] }]
+        },
+        {
+          "line": 5,
+          "value": 65,
+          "concealed": true,
+          "note": "Any 2 suits",
+          "variants": [{ "groups": ["FF", "2026:a", "NEWS", "2026:b"] }]
+        },
+        {
+          "line": 6,
+          "value": 30,
+          "note": "Any 3 suits; the pungs are the other two suits' dragons",
+          "variants": [{ "groups": ["2026:a", "DDD:b", "DDD:c", "FFFF"] }]
+        }
+      ]
+    },
+    {
+      "name": "2468",
+      "note": "These numbers only (unless indicated)",
+      "lines": [
+        {
+          "line": 1,
+          "value": 30,
+          "note": "Any 1 suit -or- any 2 suits",
+          "variants": [
+            { "groups": ["2222:a", "444:a", "666:a", "8888:a"] },
+            { "groups": ["2222:a", "444:a", "666:b", "8888:b"] }
+          ]
+        },
+        {
+          "line": 2,
+          "value": 35,
+          "note": "Any 2 suits; dragons match the kongs",
+          "variants": [{ "groups": ["2222:a", "DDD:a", "8888:b", "DDD:b"] }]
+        },
+        {
+          "line": 3,
+          "value": 40,
+          "note": "Any 1 suit; dragons match",
+          "variants": [{ "groups": ["22:a", "444:a", "DDDD:a", "666:a", "88:a"] }]
+        },
+        {
+          "line": 4,
+          "value": 20,
+          "note": "Any 3 suits",
+          "variants": [{ "groups": ["FF", "2468:a", "4444:b", "8888:c"] }]
+        },
+        {
+          "line": 5,
+          "value": 45,
+          "concealed": true,
+          "note": "Any 2 suits",
+          "variants": [{ "groups": ["FF", "2222:a", "44:a", "66:b", "8888:b"] }]
+        },
+        {
+          "line": 6,
+          "value": 35,
+          "note": "Any 2 suits; the dragon kong is the other suit's",
+          "variants": [{ "groups": ["22:a", "444:a", "66:a", "888:a", "DDDD:b"] }]
+        }
+      ]
+    },
+    {
+      "name": "Like Numbers",
+      "note": "Pick any one number; it's the same in every group",
+      "lines": [
+        {
+          "line": 1,
+          "value": 15,
+          "note": "Any like number, 3 suits",
+          "variants": [
+            {
+              "groups": ["FFF", "xxxx:a", "xxx:b", "xxxx:c"],
+              "vars": { "x": { "numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9] } }
+            }
+          ]
+        },
+        {
+          "line": 2,
+          "value": 20,
+          "note": "Any like number, 2 suits; any dragon",
+          "variants": [
+            {
+              "groups": ["xxxx:a", "dddd", "xxxx:b", "FF"],
+              "vars": {
+                "x": { "numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+                "d": { "dragons": "any" }
+              }
+            }
+          ]
+        },
+        {
+          "line": 3,
+          "value": 10,
+          "note": "Any like number, 3 suits",
+          "variants": [
+            {
+              "groups": ["NEWS", "xxx:a", "xxxx:b", "xxx:c"],
+              "vars": { "x": { "numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9] } }
+            }
+          ]
+        },
+        {
+          "line": 4,
+          "value": 40,
+          "note": "Any like number, 2 suits; quints need jokers",
+          "variants": [
+            {
+              "groups": ["xxxxx:a", "FFFF", "xxxxx:b"],
+              "vars": { "x": { "numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9] } }
+            }
+          ]
+        },
+        {
+          "line": 5,
+          "value": 25,
+          "note": "Any like number, 2 suits; dragons match",
+          "variants": [
+            {
+              "groups": ["xxx:a", "DDDD:a", "xxx:b", "DDDD:b"],
+              "vars": { "x": { "numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9] } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Quints",
+      "note": "Five alike: every quint needs at least one joker",
+      "lines": [
+        {
+          "line": 1,
+          "value": 25,
+          "note": "Any like number, 3 suits",
+          "variants": [
+            {
+              "groups": ["FF", "xxxxx:a", "xxxx:b", "xxx:c"],
+              "vars": { "x": { "numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9] } }
+            }
+          ]
+        },
+        {
+          "line": 2,
+          "value": 35,
+          "note": "Any 3 consecutive numbers, 1 suit",
+          "variants": [{ "groups": ["FF", "11111:a", "2222:a", "333:a"], "run": true }]
+        },
+        {
+          "line": 3,
+          "value": 50,
+          "note": "Any 2 different winds",
+          "variants": [
+            {
+              "groups": ["yyyyy", "FFFF", "zzzzz"],
+              "vars": { "y": { "winds": ["N", "E", "W", "S"] }, "z": { "winds": ["N", "E", "W", "S"], "notEqual": ["y"] } }
+            }
+          ]
+        },
+        {
+          "line": 4,
+          "value": 55,
+          "note": "Any number, 3 suits; the quints are two suits' dragons",
+          "variants": [
+            {
+              "groups": ["DDDDD:a", "xxxx:b", "DDDDD:c"],
+              "vars": { "x": { "numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9] } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Consecutive Run",
+      "note": "Any run: slide the numbers up or down, keeping their order",
+      "lines": [
+        {
+          "line": 1,
+          "value": 15,
+          "note": "Any 3 consecutive numbers; 1 suit -or- 3 suits",
+          "variants": [
+            { "groups": ["1111:a", "222:a", "3333:a", "FFF"], "run": true },
+            { "groups": ["1111:a", "222:b", "3333:c", "FFF"], "run": true }
+          ]
+        },
+        {
+          "line": 2,
+          "value": 20,
+          "note": "Any 2 consecutive numbers, 2 suits",
+          "variants": [{ "groups": ["111:a", "2222:a", "111:b", "2222:b"], "run": true }]
+        },
+        {
+          "line": 3,
+          "value": 25,
+          "note": "Any 3 consecutive numbers; dragons match",
+          "variants": [{ "groups": ["FF", "11:a", "222:a", "3333:a", "DDD:a"], "run": true }]
+        },
+        {
+          "line": 4,
+          "value": 25,
+          "note": "Any 6 consecutive numbers, 1 suit",
+          "variants": [{ "groups": ["FF", "1234:a", "5555:a", "6666:a"], "run": true }]
+        },
+        {
+          "line": 5,
+          "value": 30,
+          "concealed": true,
+          "note": "Any 3 consecutive numbers, 2 suits",
+          "variants": [{ "groups": ["11:a", "222:a", "33:a", "11:b", "222:b", "33:b"], "run": true }]
+        },
+        {
+          "line": 6,
+          "value": 10,
+          "note": "Any 4 consecutive numbers, 2 suits",
+          "variants": [{ "groups": ["FF", "111:a", "222:a", "333:b", "444:b"], "run": true }]
+        },
+        {
+          "line": 7,
+          "value": 20,
+          "note": "Any 5 consecutive numbers, 1 suit",
+          "variants": [{ "groups": ["11:a", "222:a", "3333:a", "444:a", "55:a"], "run": true }]
+        }
+      ]
+    },
+    {
+      "name": "13579",
+      "note": "Odd numbers only (unless indicated)",
+      "lines": [
+        {
+          "line": 1,
+          "value": 15,
+          "note": "Any 1 suit; low odds -or- high odds",
+          "variants": [
+            { "groups": ["FFFF", "111:a", "333:a", "5555:a"] },
+            { "groups": ["FFFF", "555:a", "777:a", "9999:a"] }
+          ]
+        },
+        {
+          "line": 2,
+          "value": 20,
+          "note": "Any 2 suits",
+          "variants": [{ "groups": ["1111:a", "333:a", "7777:b", "999:b"] }]
+        },
+        {
+          "line": 3,
+          "value": 25,
+          "note": "Any 3 suits",
+          "variants": [{ "groups": ["FF", "1111:a", "5555:b", "9999:c"] }]
+        },
+        {
+          "line": 4,
+          "value": 20,
+          "note": "Any 3 suits",
+          "variants": [{ "groups": ["FF", "13579:a", "555:b", "5555:c"] }]
+        },
+        {
+          "line": 5,
+          "value": 30,
+          "note": "Any 3 suits; 1s and 9s in one suit, the other two suits' dragons",
+          "variants": [{ "groups": ["DDD:a", "1111:b", "9999:b", "DDD:c"] }]
+        }
+      ]
+    },
+    {
+      "name": "Winds & Dragons",
+      "note": "Different colors mean different dragons",
+      "lines": [
+        {
+          "line": 1,
+          "value": 30,
+          "note": "Any 2 dragons",
+          "variants": [
+            { "groups": ["NNN", "SSS", "DDDD:a", "DDDD:b"] },
+            { "groups": ["EEE", "WWW", "DDDD:a", "DDDD:b"] }
+          ]
+        },
+        {
+          "line": 2,
+          "value": 20,
+          "note": "Any wind; any 2 dragons",
+          "variants": [
+            {
+              "groups": ["FFFF", "yyyy", "DDD:a", "DDD:b"],
+              "vars": { "y": { "winds": ["N", "E", "W", "S"] } }
+            }
+          ]
+        },
+        {
+          "line": 3,
+          "value": 30,
+          "note": "All 3 dragons; any one can be the kong",
+          "variants": [{ "groups": ["NEWS", "DDDD:a", "DDD:b", "DDD:c"] }]
+        },
+        {
+          "line": 4,
+          "value": 30,
+          "variants": [{ "groups": ["NNN", "EE", "WW", "SSS", "FFFF"] }]
+        },
+        {
+          "line": 5,
+          "value": 35,
+          "note": "Any 2 dragons",
+          "variants": [{ "groups": ["NN", "EE", "WW", "SS", "DDD:a", "DDD:b"] }]
+        }
+      ]
+    },
+    {
+      "name": "369",
+      "note": "These numbers only",
+      "lines": [
+        {
+          "line": 1,
+          "value": 20,
+          "note": "Any 1 suit -or- any 3 suits",
+          "variants": [
+            { "groups": ["333:a", "6666:a", "999:a", "FFFF"] },
+            { "groups": ["333:a", "6666:b", "999:c", "FFFF"] }
+          ]
+        },
+        {
+          "line": 2,
+          "value": 10,
+          "note": "Any 2 suits",
+          "variants": [{ "groups": ["333:a", "999:a", "333:b", "999:b", "FF"] }]
+        },
+        {
+          "line": 3,
+          "value": 20,
+          "note": "Any 2 suits",
+          "variants": [{ "groups": ["FFF", "369:a", "3333:b", "9999:b"] }]
+        },
+        {
+          "line": 4,
+          "value": 35,
+          "note": "Any 2 suits; the quint is the other suit's dragon",
+          "variants": [{ "groups": ["333:a", "666:a", "999:a", "DDDDD:b"] }]
+        }
+      ]
+    },
+    {
+      "name": "Singles & Pairs",
+      "note": "All concealed. No jokers: every group is singles or pairs",
+      "lines": [
+        {
+          "line": 1,
+          "value": 70,
+          "concealed": true,
+          "note": "Any 3 consecutive numbers, 2 suits",
+          "variants": [{ "groups": ["11:a", "22:a", "33:a", "11:b", "22:b", "33:b", "FF"], "run": true }]
+        },
+        {
+          "line": 2,
+          "value": 65,
+          "concealed": true,
+          "note": "Any 2 suits",
+          "variants": [{ "groups": ["FF", "2468:a", "22:b", "44:b", "66:b", "88:b"] }]
+        },
+        {
+          "line": 3,
+          "value": 50,
+          "concealed": true,
+          "note": "Any 2 suits",
+          "variants": [{ "groups": ["NEWS", "13579:a", "13579:b"] }]
+        },
+        {
+          "line": 4,
+          "value": 80,
+          "concealed": true,
+          "note": "Any like number, 3 suits; each dragon pair matches its suit",
+          "variants": [
+            {
+              "groups": ["FF", "xx:a", "DD:a", "xx:b", "DD:b", "xx:c", "DD:c"],
+              "vars": { "x": { "numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9] } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mojito Hour",
+      "note": "Limes are flowers, mint is the Green Dragon, ice is Soap",
+      "lines": [
+        {
+          "line": 1,
+          "value": 30,
+          "note": "It's 5 o'clock somewhere: any 1 suit",
+          "variants": [
+            {
+              "groups": ["FFFF", "5555:a", "mmm", "000"],
+              "vars": { "m": { "dragons": ["DG"] } }
+            }
+          ]
+        },
+        {
+          "line": 2,
+          "value": 20,
+          "note": "Happy hour, 5 to 7: any 1 suit",
+          "variants": [
+            {
+              "groups": ["FF", "555:a", "666:a", "777:a", "mmm"],
+              "vars": { "m": { "dragons": ["DG"] } }
+            }
+          ]
+        },
+        {
+          "line": 3,
+          "value": 75,
+          "note": "The pitcher: limes, mint and ice; the ice quint needs a joker",
+          "variants": [
+            {
+              "groups": ["FFFFF", "mmmm", "00000"],
+              "vars": { "m": { "dragons": ["DG"] } }
+            }
+          ]
+        },
+        {
+          "line": 4,
+          "value": 85,
+          "concealed": true,
+          "note": "The Nojito: all pairs, so no jokers; any 2 suits",
+          "variants": [
+            {
+              "groups": ["FF", "mm", "00", "55:a", "77:a", "55:b", "77:b"],
+              "vars": { "m": { "dragons": ["DG"] } }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

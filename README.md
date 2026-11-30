@@ -40,8 +40,8 @@ Pick any three of twenty-one opponents, from a gentle ★ to a ruthless ★★�
 - **More chairs fill as you play.** Nine of the twenty-one unlock along the way, and every one has a bio, a face for every mood, and your record against them.
 
 <p align="center">
-  <img src="media/screen-setup.png" alt="Game Night setup: a grid of all twenty-one opponents, Grandmaster Lin's bio card in Mandarin, and the rules of the night" width="434">
-  <img src="media/screen-characters.png" alt="The Characters gallery: every opponent, with Biscuit's bio, quirks, moods and table talk" width="434">
+  <img src="media/screen-setup.png" alt="Game Night setup: a grid of all twenty-one opponents, Grandmaster Lin's bio card in Mandarin, and the rules of the night" width="400">
+  <img src="media/screen-characters.png" alt="The Characters gallery: every opponent, with Biscuit's bio, quirks, moods and table talk" width="400">
 </p>
 
 ## 🀄 The real game, every rule
@@ -63,8 +63,8 @@ Mahjitos plays American Mah Jongg properly, so the habits you build here work at
 </p>
 
 <p align="center">
-  <img src="media/screen-call.png" alt="Calling a discard: Biscuit throws an Eight Bam and the game offers Call for Pung or Pass" width="434">
-  <img src="media/screen-card.png" alt="The Mahjitos Card: every line with its value, colored by suit" width="434">
+  <img src="media/screen-call.png" alt="Calling a discard: Biscuit throws an Eight Bam and the game offers Call for Pung or Pass" width="400">
+  <img src="media/screen-card.png" alt="The Mahjitos Card: every line with its value, colored by suit" width="400">
 </p>
 
 ## 🎓 Learn at Happy Hour
@@ -79,8 +79,8 @@ New to Mah Jongg, or to the American game? Gary will teach you, one short lesson
 - **A rules page:** short, searchable entries in plain English.
 
 <p align="center">
-  <img src="media/screen-lesson.png" alt="A Happy Hour lesson: Gary explains the Charleston above the table" width="434">
-  <img src="media/screen-tiles-lesson.png" alt="Meet the tiles: every Bam, Crak, Dot, wind, dragon, flower and joker, labeled" width="434">
+  <img src="media/screen-lesson.png" alt="A Happy Hour lesson: Gary explains the Charleston above the table" width="400">
+  <img src="media/screen-tiles-lesson.png" alt="Meet the tiles: every Bam, Crak, Dot, wind, dragon, flower and joker, labeled" width="400">
 </p>
 
 ## 🎨 Every pixel and every note, made in code

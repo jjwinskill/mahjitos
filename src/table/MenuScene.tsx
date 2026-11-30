@@ -1,9 +1,10 @@
 import { useTick } from '@pixi/react'
 import { Texture, type Graphics } from 'pixi.js'
-import { useCallback, useRef, useState, type ReactElement } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react'
 import { portrait, seasonOn } from '../art/portraits'
 import { toCanvas } from '../art/pixels'
 import type { CharacterId } from '../cast/cast'
+import { whenIdle } from './idle'
 import { VenueBackdrop } from './Venue'
 import { props } from './Juice'
 
@@ -19,6 +20,23 @@ function face(id: CharacterId, mood: 'idle' | 'happy'): Texture {
     faces.set(key, t)
   }
   return t
+}
+
+/**
+ * Builds every parading face, in both moods, while the browser is idle (during Press start and the
+ * intro), so a face is never drawn in the middle of a stride the first time its owner walks on or smiles.
+ */
+function useWarmFaces(cast: CharacterId[]): void {
+  const key = cast.join(',')
+  useEffect(() => {
+    const queue = cast.flatMap((id) => [{ id, mood: 'idle' as const }, { id, mood: 'happy' as const }])
+    return whenIdle(() => {
+      const next = queue.shift()
+      if (next) face(next.id, next.mood)
+      return queue.length > 0
+    })
+    // Keyed on the ids, so a new array with the same people starts no new pass.
+  }, [key])
 }
 
 /** A clock in seconds that ticks while the scene is showing. */
@@ -39,6 +57,7 @@ function useClock(still: boolean): number {
  */
 export function MenuScene({ cast, still, glasses = true }: { cast: CharacterId[]; still: boolean; glasses?: boolean }) {
   const t = useClock(still)
+  useWarmFaces(cast)
   const shownAt = useRef<number | null>(null)
   if (!glasses) shownAt.current = null
   else if (shownAt.current === null) shownAt.current = t

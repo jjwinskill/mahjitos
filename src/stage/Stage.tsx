@@ -65,6 +65,9 @@ export function Stage({ scene, overlay }: StageProps) {
         resizeTo={frameRef}
         background={0x9ee6c4}
         antialias={false}
+        // Snap every sprite to whole screen pixels: pixel art moving slowly across a stage scaled by a
+        // fraction otherwise lands on uneven pixel steps and judders (the title screen's parade).
+        roundPixels
         autoDensity
         resolution={window.devicePixelRatio || 1}
       >

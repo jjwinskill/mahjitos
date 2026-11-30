@@ -1,7 +1,8 @@
 import { useTick } from '@pixi/react'
 import { Texture } from 'pixi.js'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { toCanvas, type PixelImage } from '../art/pixels'
+import { whenIdle } from './idle'
 import {
   AMBIENT_FRAMES,
   AMBIENT_FRAME_MS,
@@ -32,9 +33,22 @@ function texture(key: string, draw: () => PixelImage): Texture {
   return t
 }
 
+/** Builds a venue's whole ambient loop while the browser is idle, so no frame is drawn the first time it comes round. */
+function useWarmAmbient(venue: VenueId, still: boolean): void {
+  useEffect(() => {
+    if (still) return
+    let f = 0
+    return whenIdle(() => {
+      texture(`amb:${venue}:${f}`, () => venueAmbient(venue, f))
+      return ++f < AMBIENT_FRAMES
+    })
+  }, [venue, still])
+}
+
 /** The room behind the table, with its slow ambient loop (rain, string lights, neon), and your tray (the venue's kit rack, or your swap). */
 export function VenueBackdrop({ venue, still }: { venue: VenueId; still: boolean }) {
   const tray = kitTray(useTable().settings.kits, venue)
+  useWarmAmbient(venue, still)
   const [frame, setFrame] = useState(0)
   const last = useRef(performance.now())
   useTick(() => {

@@ -1,18 +1,31 @@
+import { useLayoutEffect } from 'react'
 import { loadAccounts } from '../game/accounts'
+import { beginIntro, useIntro } from '../game/intro'
 import { chooseAccount, editAvatar, removeAccount, useTable } from '../game/table'
 import { AvatarImg } from './AvatarImg'
+import { Intro, IntroTitle, introTimingVars } from './Intro'
 
-/** Who's playing? Everyone on this computer gets their own record, settings and unlocks. */
+/**
+ * Who's playing? Everyone on this computer gets their own record, settings and unlocks. A first visit
+ * starts here (there's no player yet), so it opens like the title screen: Press start, then the intro,
+ * and the players pop in at the handoff. The intro plays once a visit, whichever screen comes first.
+ */
 export function PlayersScreen() {
-  const { account } = useTable()
+  const { account, settings } = useTable()
   const accounts = loadAccounts()
+  const { phase, pressed } = useIntro()
+  useLayoutEffect(() => beginIntro(settings.stillBackground), [])
+  const shown = phase === 'off' || phase === 'handoff'
+  const running = phase === 'playing' || phase === 'handoff'
   return (
-    <div className="ui">
-      <div style={{ position: 'absolute', top: 60, width: '100%', textAlign: 'center' }}>
-        <h1 style={{ fontSize: 96, color: '#fff6e3', textShadow: '0 6px 0 #1d2b33', letterSpacing: 4 }}>Mahjitos</h1>
-        <div style={{ fontSize: 26, color: '#c8f169', marginTop: 10 }}>Who's playing?</div>
-      </div>
-      <div className="live" style={{ position: 'absolute', left: 100, right: 100, top: 270, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18 }}>
+    <div className={`ui${running ? ' intro-run' : ''}`} style={phase === 'off' ? undefined : introTimingVars()}>
+      <Intro phase={phase} pressed={pressed} />
+      <IntroTitle phase={phase} line="Who's playing?" lineStyle={{ fontSize: 24, opacity: 1, marginTop: 10 }} />
+      <div
+        className={`live${phase === 'handoff' ? ' menu-pop-col' : ''}`}
+        key={shown ? 'players' : 'waiting'}
+        style={{ position: 'absolute', left: 100, right: 100, top: 300, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18, visibility: shown ? 'visible' : 'hidden' }}
+      >
         {accounts.map((a) => (
           <div key={a.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
             <button

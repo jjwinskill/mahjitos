@@ -1,4 +1,4 @@
-import { Fragment, useEffect, type CSSProperties } from 'react'
+import { Fragment, useEffect, type CSSProperties, type ReactNode } from 'react'
 import { scaleUp, toCanvas, type PixelImage } from '../art/pixels'
 import { limeWedge, mintLeaf, mojitoGlass } from '../art/props'
 import { INTRO, TAGLINE, pressStart, skipIntro, type IntroPhase } from '../game/intro'
@@ -129,6 +129,31 @@ export function Intro({ phase, pressed }: { phase: IntroPhase; pressed: boolean 
             ))}
           </div>
         </>
+      )}
+    </div>
+  )
+}
+
+/**
+ * The title the intro animates: the logo (slammed down, with its glint) and the tagline (typed on),
+ * then a line under them that pops in with the rest of the screen at the handoff. The title screen
+ * and "Who's playing?" both open with it, so a visit gets Press start and the intro whichever of the
+ * two it starts on.
+ */
+export function IntroTitle({ phase, line, lineStyle }: { phase: IntroPhase; line: ReactNode; lineStyle?: CSSProperties }) {
+  const shown = phase === 'off' || phase === 'handoff'
+  return (
+    <div style={{ position: 'absolute', top: 80, width: '100%', textAlign: 'center', visibility: phase === 'press' ? 'hidden' : 'visible' }}>
+      <h1 className="menu-title" style={{ fontSize: 104, color: '#fff6e3', textShadow: '0 6px 0 #1d2b33', letterSpacing: 4 }}>
+        Mahjitos{phase === 'playing' && <span className="intro-glint" aria-hidden>Mahjitos</span>}
+      </h1>
+      <div className="menu-tagline" aria-label="Mah Jongg with a twist" style={{ fontSize: 26, color: '#c8f169', marginTop: 8 }}>
+        <Tagline />
+      </div>
+      {shown && (
+        <div className={phase === 'handoff' ? 'menu-pop' : undefined} style={{ fontSize: 16, color: '#fff6e3', opacity: 0.75, marginTop: 6, ...lineStyle }}>
+          {line}
+        </div>
       )}
     </div>
   )

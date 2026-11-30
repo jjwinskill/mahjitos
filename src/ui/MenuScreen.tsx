@@ -6,7 +6,7 @@ import { RulesOverlay } from './RulesOverlay'
 import { AchievementsOverlay } from './Achievements'
 import { wins } from '../game/gameNight'
 import { beginIntro, useIntro } from '../game/intro'
-import { Intro, Tagline, introTimingVars } from './Intro'
+import { Intro, IntroTitle, introTimingVars } from './Intro'
 import { CharacterGallery } from './CharacterGallery'
 import { AboutScreen } from './AboutScreen'
 import { defaultCardId } from '../cards/registry'
@@ -30,13 +30,7 @@ export function MenuScreen() {
   return (
     <div className={`ui${running ? ' intro-run' : ''}`} style={phase === 'off' ? undefined : introTimingVars()}>
       <Intro phase={phase} pressed={pressed} />
-      <div style={{ position: 'absolute', top: 80, width: '100%', textAlign: 'center', visibility: phase === 'press' ? 'hidden' : 'visible' }}>
-        <h1 className="menu-title" style={{ fontSize: 104, color: '#fff6e3', textShadow: '0 6px 0 #1d2b33', letterSpacing: 4 }}>
-          Mahjitos{phase === 'playing' && <span className="intro-glint" aria-hidden>Mahjitos</span>}
-        </h1>
-        <div className="menu-tagline" aria-label="Mah Jongg with a twist" style={{ fontSize: 26, color: '#c8f169', marginTop: 8 }}><Tagline /></div>
-        {menuShown && <div className={popIn ? 'menu-pop' : undefined} style={{ fontSize: 16, color: '#fff6e3', opacity: 0.75, marginTop: 6 }}>Twenty-one opponents, one table, and {defaultCardId() === 'practice-card' ? 'the Mahjitos Card' : "your family's card"}.</div>}
-      </div>
+      <IntroTitle phase={phase} line={<>Twenty-one opponents, one table, and {defaultCardId() === 'practice-card' ? 'the Mahjitos Card' : "your family's card"}.</>} />
       <div className={`live${popIn ? ' menu-pop-col' : ''}`} key={menuShown ? 'menu' : 'waiting'} style={{ position: 'absolute', left: 0, right: 0, top: 296, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, visibility: menuShown ? 'visible' : 'hidden' }}>
         {night && (
           <button className="btn primary" style={{ fontSize: 24, width: 340 }} onClick={resumeGameNight} autoFocus>

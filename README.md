@@ -31,6 +31,10 @@ The build goes to `dist/`. Its asset paths are relative, so it runs from any fol
 npm test
 ```
 
+## Deploying
+
+This repository is exported from a private working copy, and Josh's site builds a pinned commit of it into [joshua.win/skill/mahjitos](https://joshua.win/skill/mahjitos/). [DEPLOY.md](DEPLOY.md) has the details, and how to update and roll back.
+
 ## How it's put together
 
 - **Engine** (`src/engine/`): tiles, walls, the Charleston, calls, Mah Jongg checks and scoring, with no browser code.

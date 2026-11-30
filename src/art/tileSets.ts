@@ -1151,22 +1151,22 @@ export const KAPOW: TileSet = {
 }
 
 /**
- * Comrade Lenin: the green-bronze statue. Rain-streaked patina faces, beveled star Dots and an
+ * Comrade Lenin: the brown-bronze statue. Rain-streaked patina faces, beveled star Dots and an
  * eight-rayed order for the 1 Dot, fluted-column Bams, a pigeon on a plinth for the 1 Bam, Craks on
- * a granite block, patina pennants on bronze poles for the winds, a red star and a lit fir for the
+ * a granite block, bronze pennants on polished poles for the winds, a red star and a lit fir for the
  * dragons, an empty plinth for Soap, the bust in holiday lights for the joker, a string-lights
- * flower, and a granite plinth under its red star on the back.
+ * flower, and a granite plinth under its red star on the back. The bronze is his portrait's.
  */
 export const LENIN: TileSet = {
   id: 'lenin',
   name: 'Comrade Lenin',
-  face: 0xdde9e4,
-  faceShade: 0xbdd0c8,
-  outline: 0x1d2b27,
-  back: 0x4a8a7c,
-  backShade: 0x30665a,
-  backHighlight: 0x86c6b4,
-  ink: 0x18241f,
+  face: 0xeee1d7,
+  faceShade: 0xd6c3b6,
+  outline: 0x2c1f1f,
+  back: 0x957264,
+  backShade: 0x654943,
+  backHighlight: 0xc79f8a,
+  ink: 0x231816,
   red: 0xc4222c,
   green: 0x1d5a40,
   blue: 0x2a4c9e,

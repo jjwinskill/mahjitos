@@ -1,22 +1,26 @@
 /**
- * Comrade Lenin's suits and honors (docs/plan-qol.md, Q9 and Q10): the green-bronze statue, dressed
+ * Comrade Lenin's suits and honors (docs/plan-qol.md, Q9 and Q10): the brown-bronze statue, dressed
  * for the holidays. Rain-streaked patina faces, beveled star Dots and an eight-rayed order for the
  * 1 Dot, fluted-column Bams, a pigeon on a plinth for the 1 Bam, Craks lettered on a granite block,
- * winds on patina pennants flown from bronze poles, a red star and a lit fir for the dragons, an
- * empty plinth for Soap, the bust itself (bald, goateed, in patina) draped in string lights for the
- * joker, a string-lights flower, and a granite plinth under a red star on a verdigris back. No
- * hammer and sickle.
+ * winds on bronze pennants flown from polished poles, a red star and a lit fir for the dragons, an
+ * empty plinth for Soap, the bust itself (bald, goateed, in bronze) draped in string lights for the
+ * joker, a string-lights flower, and a granite plinth under a red star on a bronze back. No hammer
+ * and sickle.
  */
 import { BCX, disc, hash, inStar, jokerWord, lay, line, mix, newLayer, noise, outline, paint, poly, shade, stampIn, tint, WHITE } from '../draw'
 import { fillRect, setPixel, stamp, type PixelImage, type Rgb } from '../pixels'
 import { CLASSIC_SHAPES } from '../suits'
 import type { DrawPip, PipBox, SuitArt, TileSet, Wind } from '../tileSets'
 
-/** Verdigris, the statue's green-bronze, and its shades. */
-const VERD = 0x5fa48b
-const VERD_D = 0x3f7566
-const VERD_DD = 0x2a5246
-const VERD_L = 0x93d2b6
+/**
+ * The statue's brown bronze, in his portrait's own tones (src/art/portraits.ts): the cast, its
+ * shade and darkest shadow, its light, and the brightest light on his head.
+ */
+const BRONZE = 0x957264
+const BRONZE_D = 0x654943
+const BRONZE_K = 0x2c1f1f
+const BRONZE_L = 0xc79f8a
+const BRONZE_LL = 0xe0bba4
 /** Granite, for the plinths. */
 const GRANITE = 0x9a958f
 /** Holiday bulbs. */
@@ -148,10 +152,10 @@ function wind(img: PixelImage, w: Wind, set: TileSet): void {
     const t = (px - 7) / 14
     const mid = 16.34 + Math.sin(t * Math.PI * 1.2) * 1.2
     const half = 6.7 * (1 - t) + 0.5
-    return Math.abs(py - mid) <= half ? VERD : undefined
+    return Math.abs(py - mid) <= half ? BRONZE_L : undefined
   })
-  paint(p, (_px, _py, x, y) => (p.data[(y * p.w + x) * 4 + 3] && hash(x, y, 5) < 0.18 ? VERD_L : undefined))
-  outline(p, VERD_DD)
+  paint(p, (_px, _py, x, y) => (p.data[(y * p.w + x) * 4 + 3] && hash(x, y, 5) < 0.18 ? BRONZE_LL : undefined))
+  outline(p, BRONZE_D)
   lay(img, p)
   stamp(img, 8, 13, PENNANT_LETTERS[w], { '#': set.ink })
 }
@@ -235,7 +239,7 @@ export const LENIN_SUITS: SuitArt = {
 }
 
 /**
- * The bust: bald dome, brows, mustache and goatee, suit and tie, all in green-bronze. 15 wide. The
+ * The bust: bald dome, brows, mustache and goatee, suit and tie, all in brown bronze. 15 wide. The
  * dome's left side is a pixel in at its upper rows, to clear the corner index.
  */
 const BUST = [
@@ -259,12 +263,12 @@ const BUST = [
 
 export function leninJoker(img: PixelImage, set: TileSet): void {
   stamp(img, 4, 5, BUST, {
-    L: VERD_L,
-    v: VERD,
-    d: VERD_D,
-    D: VERD_DD,
-    k: VERD_DD,
-    w: mix(VERD_L, WHITE, 0.4),
+    L: BRONZE_LL,
+    v: BRONZE,
+    d: BRONZE_D,
+    D: BRONZE_K,
+    k: BRONZE_K,
+    w: mix(BRONZE_LL, WHITE, 0.4),
     t: set.red,
   })
   // a string of lights draped across his chest
@@ -284,7 +288,7 @@ export function leninJoker(img: PixelImage, set: TileSet): void {
 export function leninFlower(img: PixelImage, set: TileSet): void {
   const cx = 11.5
   const cy = 12.5
-  const wire = mix(set.ink, VERD_DD, 0.3)
+  const wire = mix(set.ink, BRONZE_D, 0.3)
   line(img, 11, 14, 11, 20, wire)
   line(img, 11, 17, 15, 19, wire)
   line(img, 15, 19, 16, 22, wire)
@@ -309,7 +313,7 @@ export function leninFlower(img: PixelImage, set: TileSet): void {
   fillRect(img, 12, 24, 1, 2, set.accentA)
 }
 
-/** The back: a granite plinth under a red star edged in gold, on verdigris streaked by the rain. */
+/** The back: a granite plinth under a red star edged in gold, on bronze streaked by the rain. */
 export function leninBack(img: PixelImage, art: PixelImage, set: TileSet): void {
   for (let y = 2; y <= 26; y++)
     for (let x = 1; x <= 21; x++) {
@@ -331,15 +335,15 @@ export function leninBack(img: PixelImage, art: PixelImage, set: TileSet): void 
 }
 
 /**
- * Bronze patina: soft verdigris mottling, a few rain streaks running down from the top, and a
- * rare fleck of the bronze showing through.
+ * Bronze patina: soft brown mottling, a few darker rain streaks running down from the top, and a
+ * rare fleck of polished bronze showing through.
  */
 export function leninTexture(set: TileSet, x: number, y: number, seed: number): Rgb | undefined {
   const streakCol = hash(x, 3, seed + 61) < 0.16
-  if (streakCol && y < 6 + hash(x, 9, seed) * 18) return mix(set.face, VERD_D, 0.12)
+  if (streakCol && y < 6 + hash(x, 9, seed) * 18) return mix(set.face, BRONZE, 0.12)
   if (hash(x, y, seed + 7) < 0.012) return mix(set.face, set.accentA, 0.3)
   const n = noise(x / 3, y / 3, seed + 19)
-  if (n < 0.24) return mix(set.face, VERD, 0.16)
+  if (n < 0.24) return mix(set.face, BRONZE_L, 0.16)
   if (n > 0.8) return mix(set.face, WHITE, 0.4)
   return undefined
 }
